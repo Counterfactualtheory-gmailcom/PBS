@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Perfect Bedtime Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep: #0a0814;
+    --bg-mid: #120f1e;
+    --bg-card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --border-glow: rgba(255,200,120,0.2);
+    --gold: #f0c060;
+    --gold-soft: rgba(240,192,96,0.15);
+    --gold-dim: rgba(240,192,96,0.6);
+    --lavender: #c4b5e8;
+    --lavender-soft: rgba(196,181,232,0.12);
+    --text: #e8e0d0;
+    --text-muted: #9990b0;
+    --text-dim: #6a6080;
+    --star: #fff8e8;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ── */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .stars::before, .stars::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,248,232,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,248,232,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 60%, rgba(255,248,232,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 80%, rgba(255,248,232,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 45%, rgba(255,248,232,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 55%, rgba(255,248,232,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 90% 70%, rgba(255,248,232,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 20%, rgba(255,248,232,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,248,232,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 15%, rgba(255,248,232,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 35%, rgba(255,248,232,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 70%, rgba(255,248,232,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 50% 50%, rgba(240,192,96,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 90%, rgba(255,248,232,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 40%, rgba(255,248,232,0.4) 0%, transparent 100%);
+    background-size: 100% 100%;
+    animation: twinkle 8s ease-in-out infinite alternate;
+  }
+  .stars::after {
+    background-image:
+      radial-gradient(1px 1px at 30% 25%, rgba(255,248,232,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 15%, rgba(255,248,232,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 75%, rgba(255,248,232,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 88% 55%, rgba(196,181,232,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 12% 90%, rgba(255,248,232,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 35%, rgba(255,248,232,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 20%, rgba(255,248,232,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 22% 48%, rgba(196,181,232,0.5) 0%, transparent 100%);
+    animation-delay: -4s;
+    animation-duration: 12s;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.02); }
+  }
+
+  /* ── MOON GLOW ── */
+  .moon-glow {
+    position: fixed;
+    top: -120px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(240,192,96,0.12) 0%, rgba(196,181,232,0.06) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .moon-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(240,192,96,0.5));
+    animation: moonFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-shadow: 0 0 40px rgba(240,192,96,0.3);
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--gold-dim);
+    margin-bottom: 24px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── FORM ── */
+  .form-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    font-family: 'Lora', serif;
+  }
+
+  input[type="text"],
+  textarea,
+  select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]::placeholder,
+  textarea::placeholder {
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  input[type="text"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--border-glow);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 0 3px rgba(240,192,96,0.08);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239990b0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+
+  select option {
+    background: #1a1530;
+    color: var(--text);
+  }
+
+  /* ── GENERATE BUTTON ── */
+  .btn-generate {
+    width: 100%;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, rgba(240,192,96,0.2) 0%, rgba(196,181,232,0.15) 100%);
+    border: 1px solid var(--border-glow);
+    border-radius: var(--radius-sm);
+    color: var(--gold);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .btn-generate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(240,192,96,0.1) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .btn-generate:hover:not(:disabled) {
+    border-color: rgba(240,192,96,0.4);
+    box-shadow: 0 4px 24px rgba(240,192,96,0.15), 0 0 0 1px rgba(240,192,96,0.1);
+    transform: translateY(-1px);
+  }
+
+  .btn-generate:hover:not(:disabled)::before { opacity: 1; }
+
+  .btn-generate:active:not(:disabled) { transform: translateY(0); }
+
+  .btn-generate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ── SPINNER ── */
+  .spinner-wrap {
+    display: none;
+    text-align: center;
+    padding: 48px 0;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .spinner-wrap.visible { display: block; }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .spinner-text {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* ── STORY OUTPUT ── */
+  #story-section {
+    display: none;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  #story-section.visible { display: block; }
+
+  .story-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text);
+    white-space: pre-line;
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  .story-text p + p { margin-top: 1em; }
+
+  /* ── ACTION BUTTONS ── */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 480px) {
+    .actions { grid-template-columns: 1fr; }
+  }
+
+  .btn-action {
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .btn-action:hover:not(:disabled) {
+    border-color: rgba(255,255,255,0.15);
+    color: var(--text);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-action.primary {
+    border-color: var(--border-glow);
+    color: var(--gold-dim);
+  }
+
+  .btn-action.primary:hover:not(:disabled) {
+    border-color: rgba(240,192,96,0.4);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .btn-new {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    background: rgba(196,181,232,0.08);
+    border: 1px solid rgba(196,181,232,0.2);
+    border-radius: var(--radius-sm);
+    color: var(--lavender);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-new:hover {
+    background: rgba(196,181,232,0.14);
+    border-color: rgba(196,181,232,0.35);
+  }
+
+  /* ── AUDIO SECTION ── */
+  .audio-section {
+    display: none;
+    margin-top: 10px;
+    padding: 16px;
+    background: rgba(240,192,96,0.06);
+    border: 1px solid var(--border-glow);
+    border-radius: var(--radius-sm);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .audio-section.visible { display: block; }
+
+  .audio-section audio {
+    width: 100%;
+    margin-top: 10px;
+    accent-color: var(--gold);
+  }
+
+  .audio-label {
+    font-size: 0.82rem;
+    color: var(--gold-dim);
+    font-style: italic;
+  }
+
+  /* ── TRANSLATION SECTION ── */
+  .translation-section {
+    display: none;
+    margin-top: 10px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .translation-section.visible { display: block; }
+
+  .translation-select-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .translation-select-row select { flex: 1; }
+
+  .btn-translate-go {
+    padding: 12px 20px;
+    background: rgba(196,181,232,0.1);
+    border: 1px solid rgba(196,181,232,0.25);
+    border-radius: var(--radius-sm);
+    color: var(--lavender);
+    font-family: 'Lora', serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .btn-translate-go:hover:not(:disabled) {
+    background: rgba(196,181,232,0.18);
+    border-color: rgba(196,181,232,0.4);
+  }
+
+  .btn-translate-go:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .translated-text {
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-line;
+    padding: 16px;
+    background: var(--lavender-soft);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(196,181,232,0.12);
+    display: none;
+  }
+
+  .translated-text.visible { display: block; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(30,25,50,0.95);
+    border: 1px solid var(--border-glow);
+    border-radius: 100px;
+    padding: 10px 24px;
+    color: var(--text);
+    font-size: 0.88rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 100;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── ERROR ── */
+  .error-msg {
+    display: none;
+    padding: 14px 18px;
+    background: rgba(220,80,80,0.1);
+    border: 1px solid rgba(220,80,80,0.25);
+    border-radius: var(--radius-sm);
+    color: #e08888;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .error-msg.visible { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    margin-top: 60px;
+    font-style: italic;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="moon-glow"></div>
+
+<div class="app">
+
+  <header>
+    <span class="moon-icon">🌙</span>
+    <h1>The Perfect Bedtime Story</h1>
+    <p class="subtitle">A personalised story, crafted just for tonight</p>
+  </header>
+
+  <!-- INPUT FORM -->
+  <div class="card" id="form-card">
+    <div class="card-title">✦ Your Story Details</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Your child's name</label>
+        <input type="text" id="childName" placeholder="e.g. Sophie, Leo, Amara..." />
+      </div>
+      <div class="field">
+        <label>Describe the main character(s)</label>
+        <input type="text" id="mainCharacter" placeholder="e.g. a brave little fox, a friendly dragon..." />
+      </div>
+      <div class="field">
+        <label>What kind of world or setting?</label>
+        <input type="text" id="kindOfWorld" placeholder="e.g. an enchanted forest, outer space, underwater kingdom..." />
+      </div>
+      <div class="field">
+        <label>What kind of story?</label>
+        <input type="text" id="kindOfStory" placeholder="e.g. an adventure, a mystery, a funny story..." />
+      </div>
+      <div class="field">
+        <label>Any special themes or extra characters? <span style="color:var(--text-dim)">(optional)</span></label>
+        <textarea id="specialThemes" placeholder="e.g. include a talking owl, add a lesson about sharing..."></textarea>
+      </div>
+      <div class="field">
+        <label>Language</label>
+        <select id="language">
+          <option value="English">English</option>
+          <option value="French">Français (French)</option>
+          <option value="Spanish">Español (Spanish)</option>
+          <option value="German">Deutsch (German)</option>
+          <option value="Italian">Italiano (Italian)</option>
+          <option value="Portuguese">Português (Portuguese)</option>
+          <option value="Dutch">Nederlands (Dutch)</option>
+          <option value="Japanese">日本語 (Japanese)</option>
+          <option value="Korean">한국어 (Korean)</option>
+          <option value="Mandarin Chinese">中文 (Mandarin Chinese)</option>
+          <option value="Arabic">العربية (Arabic)</option>
+          <option value="Hindi">हिन्दी (Hindi)</option>
+          <option value="Polish">Polski (Polish)</option>
+          <option value="Swedish">Svenska (Swedish)</option>
+          <option value="Norwegian">Norsk (Norwegian)</option>
+          <option value="Danish">Dansk (Danish)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="error-msg" id="form-error"></div>
+
+    <button class="btn-generate" id="btn-generate" onclick="generateStory()">
+      ✨ Create Our Bedtime Story
+    </button>
+  </div>
+
+  <!-- SPINNER -->
+  <div class="spinner-wrap" id="spinner">
+    <div class="spinner"></div>
+    <p class="spinner-text">Weaving your story by moonlight…</p>
+  </div>
+
+  <!-- STORY OUTPUT -->
+  <div id="story-section">
+    <div class="card">
+      <div class="card-title">✦ Your Story</div>
+      <div class="story-text" id="story-text"></div>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="card">
+      <div class="card-title">✦ Listen & Share</div>
+      <div class="actions">
+        <button class="btn-action primary" id="btn-audio" onclick="requestAudio()">
+          🎧 Generate Audio
+        </button>
+        <button class="btn-action" onclick="copyStory()">
+          📋 Copy Story
+        </button>
+        <button class="btn-action" id="btn-translate-toggle" onclick="toggleTranslation()">
+          🌐 Translate
+        </button>
+        <button class="btn-action" onclick="shareStory()">
+          📤 Share
+        </button>
+      </div>
+
+      <div class="audio-section" id="audio-section">
+        <div class="audio-label">🎙 Your story audio — ready to play</div>
+        <audio id="audio-player" controls></audio>
+      </div>
+
+      <div class="error-msg" id="audio-error"></div>
+
+      <div class="translation-section" id="translation-section">
+        <div class="translation-select-row">
+          <select id="translate-lang">
+            <option value="">Select language...</option>
+            <option value="French">Français (French)</option>
+            <option value="Spanish">Español (Spanish)</option>
+            <option value="German">Deutsch (German)</option>
+            <option value="Italian">Italiano (Italian)</option>
+            <option value="Portuguese">Português (Portuguese)</option>
+            <option value="Dutch">Nederlands (Dutch)</option>
+            <option value="Japanese">日本語 (Japanese)</option>
+            <option value="Korean">한국어 (Korean)</option>
+            <option value="Mandarin Chinese">中文 (Mandarin)</option>
+            <option value="Arabic">العربية (Arabic)</option>
+            <option value="Hindi">हिन्दी (Hindi)</option>
+            <option value="Polish">Polski (Polish)</option>
+            <option value="Swedish">Svenska (Swedish)</option>
+            <option value="Norwegian">Norsk (Norwegian)</option>
+          </select>
+          <button class="btn-translate-go" id="btn-translate-go" onclick="translateStory()">Translate</button>
+        </div>
+        <div class="translated-text" id="translated-text"></div>
+        <div class="error-msg" id="translate-error"></div>
+      </div>
+
+      <button class="btn-new" onclick="newStory()">🌙 Write Another Story</button>
+    </div>
+  </div>
+
+  <footer>Sweet dreams &amp; happy storytelling ✦ The Perfect Bedtime Story</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentStory = '';
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+
+  function hideError(id) {
+    const el = document.getElementById(id);
+    el.textContent = '';
+    el.classList.remove('visible');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  async function generateStory() {
+    const childName = document.getElementById('childName').value.trim();
+    const mainCharacter = document.getElementById('mainCharacter').value.trim();
+    const kindOfWorld = document.getElementById('kindOfWorld').value.trim();
+    const kindOfStory = document.getElementById('kindOfStory').value.trim();
+    const specialThemes = document.getElementById('specialThemes').value.trim();
+    const language = document.getElementById('language').value;
+
+    if (!childName && !mainCharacter && !kindOfWorld && !kindOfStory && !specialThemes) {
+      showError('form-error', 'Please fill in at least one field to create a story.');
+      return;
+    }
+
+    hideError('form-error');
+    document.getElementById('btn-generate').disabled = true;
+    document.getElementById('form-card').style.opacity = '0.5';
+    document.getElementById('spinner').classList.add('visible');
+    document.getElementById('story-section').classList.remove('visible');
+
+    try {
+      const res = await fetch('/generate-story', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ childName, mainCharacter, kindOfWorld, kindOfStory, specialThemes, language })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showError('form-error', data.error || 'Something went wrong. Please try again.');
+        return;
+      }
+
+      currentStory = data.story;
+      document.getElementById('story-text').textContent = data.story;
+      document.getElementById('story-section').classList.add('visible');
+      document.getElementById('story-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Reset secondary panels
+      document.getElementById('audio-section').classList.remove('visible');
+      document.getElementById('translation-section').classList.remove('visible');
+      document.getElementById('translated-text').classList.remove('visible');
+      document.getElementById('audio-player').src = '';
+      hideError('audio-error');
+      hideError('translate-error');
+
+    } catch (err) {
+      showError('form-error', 'Connection error. Please check your connection and try again.');
+    } finally {
+      document.getElementById('btn-generate').disabled = false;
+      document.getElementById('form-card').style.opacity = '1';
+      document.getElementById('spinner').classList.remove('visible');
+    }
+  }
+
+  async function requestAudio() {
+    if (!currentStory) return;
+    hideError('audio-error');
+    const btn = document.getElementById('btn-audio');
+    btn.disabled = true;
+    btn.textContent = '🎙 Generating…';
+
+    try {
+      const res = await fetch('/generate-audio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ story: currentStory })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showError('audio-error', data.error || 'Audio generation failed. Please try again.');
+        btn.textContent = '🎧 Generate Audio';
+        btn.disabled = false;
+        return;
+      }
+
+      const audioUrl = typeof data.audioUrl === 'string' ? data.audioUrl : JSON.stringify(data.audioUrl);
+      document.getElementById('audio-player').src = audioUrl;
+      document.getElementById('audio-section').classList.add('visible');
+      btn.textContent = '🎧 Regenerate Audio';
+      btn.disabled = false;
+
+    } catch (err) {
+      showError('audio-error', 'Audio request failed. Please try again.');
+      btn.textContent = '🎧 Generate Audio';
+      btn.disabled = false;
+    }
+  }
+
+  function toggleTranslation() {
+    const sec = document.getElementById('translation-section');
+    sec.classList.toggle('visible');
+  }
+
+  async function translateStory() {
+    const lang = document.getElementById('translate-lang').value;
+    if (!lang) { showToast('Please select a language first.'); return; }
+    if (!currentStory) return;
+
+    hideError('translate-error');
+    const btn = document.getElementById('btn-translate-go');
+    btn.disabled = true;
+    btn.textContent = 'Translating…';
+
+    try {
+      const res = await fetch('/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ story: currentStory, targetLanguage: lang })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showError('translate-error', data.error || 'Translation failed. Please try again.');
+      } else {
+        document.getElementById('translated-text').textContent = data.translated;
+        document.getElementById('translated-text').classList.add('visible');
+      }
+    } catch (err) {
+      showError('translate-error', 'Translation request failed. Please try again.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Translate';
+    }
+  }
+
+  async function copyStory() {
+    if (!currentStory) return;
+    try {
+      await navigator.clipboard.writeText(currentStory);
+      showToast('✓ Story copied to clipboard');
+    } catch {
+      showToast('Could not copy — please select and copy manually.');
+    }
+  }
+
+  async function shareStory() {
+    if (!currentStory) return;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'A Bedtime Story',
+          text: currentStory
+        });
+      } catch {}
+    } else {
+      copyStory();
+    }
+  }
+
+  function newStory() {
+    document.getElementById('story-section').classList.remove('visible');
+    document.getElementById('form-card').style.opacity = '1';
+    document.getElementById('form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    currentStory = '';
+  }
+
+  // Allow Enter key to submit on single-line inputs
+  document.querySelectorAll('input[type="text"]').forEach(input => {
+    input.addEventListener('keypress', e => {
+      if (e.key === 'Enter') generateStory();
+    });
+  });
+</script>
+</body>
+</html>
